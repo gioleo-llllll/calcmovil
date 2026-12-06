@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#121212" id="meta-theme">
+  <title>CalcMóvil</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d6efd'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>=</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Barra superior limpia -->
+    <header class="top-bar">
+      <span class="app-title">CalcMóvil</span>
+
+      <!-- Interruptor píldora Luna / Sol -->
+      <button id="btn-theme" class="theme-pill" aria-label="Cambiar tema">
+        <span class="pill-icon moon">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+        <span class="pill-icon sun">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </span>
+      </button>
+
+      <div class="top-actions">
+        <button id="btn-sci" class="nav-btn">Sci</button>
+        <button id="btn-historial" class="nav-btn">Historial</button>
+      </div>
+    </header>
+
+    <!-- Pantalla de resultados (tocar el número copia el resultado) -->
+    <section class="display">
+      <div id="expresion" class="expresion"></div>
+      <div id="resultado" class="resultado" title="Toca para copiar">0</div>
+    </section>
+
+    <!-- Panel Científico -->
+    <section id="sci-panel" class="sci-grid oculto">
+      <button class="btn sci" data-sci="sin">sin</button>
+      <button class="btn sci" data-sci="cos">cos</button>
+      <button class="btn sci" data-sci="tan">tan</button>
+      <button class="btn sci" data-sci="sqrt">√</button>
+      <button class="btn sci" data-sci="pow2">x²</button>
+      <button class="btn sci" data-sci="log">log</button>
+      <button class="btn sci" data-sci="ln">ln</button>
+      <button class="btn sci" data-valor="Math.PI" data-label="π">π</button>
+    </section>
+
+    <!-- Teclado principal -->
+    <main class="keypad">
+      <button class="btn func" data-accion="limpiar">C</button>
+      <button class="btn func" data-accion="borrar">⌫</button>
+      <button class="btn op" data-valor="%">%</button>
+      <button class="btn op" data-valor="/">÷</button>
+
+      <button class="btn num" data-valor="7">7</button>
+      <button class="btn num" data-valor="8">8</button>
+      <button class="btn num" data-valor="9">9</button>
+      <button class="btn op" data-valor="*">×</button>
+
+      <button class="btn num" data-valor="4">4</button>
+      <button class="btn num" data-valor="5">5</button>
+      <button class="btn num" data-valor="6">6</button>
+      <button class="btn op" data-valor="-">−</button>
+
+      <button class="btn num" data-valor="1">1</button>
+      <button class="btn num" data-valor="2">2</button>
+      <button class="btn num" data-valor="3">3</button>
+      <button class="btn op" data-valor="+">+</button>
+
+      <button class="btn num zero" data-valor="0">0</button>
+      <button class="btn num" data-valor=".">.</button>
+      <button class="btn equal" data-accion="calcular">=</button>
+    </main>
+
+    <!-- Notificación sobria -->
+    <div id="toast" class="toast">Copiado al portapapeles</div>
+
+    <!-- Panel deslizante de historial -->
+    <aside id="panel-historial" class="historial-panel oculto">
+      <div class="historial-header">
+        <span>Historial</span>
+        <div>
+          <button id="btn-borrar-hist" class="text-btn danger">Borrar</button>
+          <button id="btn-cerrar-hist" class="text-btn">Cerrar</button>
+        </div>
+      </div>
+      <ul id="lista-historial"></ul>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
